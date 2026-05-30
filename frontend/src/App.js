@@ -116,7 +116,7 @@ export default function App() {
             </a>
 
             <a 
-              href="https://github.com/Brintik/image-recognizer-master" 
+              href="https://github.com/Brintik/ai-image-recognizer-v1" 
               target="_blank" 
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-slate-300 hover:text-white bg-slate-900 border border-slate-800 hover:border-slate-700 rounded-xl transition-all shadow-sm"
