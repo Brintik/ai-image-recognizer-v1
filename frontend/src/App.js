@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-// An expanded palette of 20 highly distinct, professional colors
+// An expanded palette of highly distinct, professional colors
 const COLORS = [
   '#ef4444', '#3b82f6', '#22c55e', '#eab308', '#a855f7',
   '#ec4899', '#f97316', '#14b8a6', '#6366f1', '#06b6d4',
@@ -25,6 +25,9 @@ export default function App() {
   const [results, setResults] = useState(null);
   const [loading, setLoading] = useState(false);
   const [imageDims, setImageDims] = useState({ width: 0, height: 0 });
+  
+  // State for the interactive Email Copy button
+  const [copied, setCopied] = useState(false);
 
   const handleImageChange = (e) => {
     const file = e.target.files[0];
@@ -64,6 +67,15 @@ export default function App() {
     }
   };
 
+  // Modern clipboard copy function for the footer
+  const handleCopyEmail = (e) => {
+    e.preventDefault();
+    navigator.clipboard.writeText("brintikmajumder@gmail.com");
+    setCopied(true);
+    // Revert back to "Email Me" after 2 seconds
+    setTimeout(() => setCopied(false), 2000);
+  };
+
   return (
     <div className="min-h-screen bg-slate-900 text-slate-100 flex flex-col justify-between font-sans selection:bg-teal-500 selection:text-slate-950">
       
@@ -100,7 +112,6 @@ export default function App() {
               <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
               </svg>
-              {/* This text hides on mobile so it doesn't break your header */}
               <span className="hidden sm:inline">LinkedIn</span>
             </a>
 
@@ -262,7 +273,7 @@ export default function App() {
         </div>
       </main>
 
-      {/* 3. ENTERPRISE FOOTER WITH MAIL BUTTON */}
+      {/* 3. ENTERPRISE FOOTER WITH INTERACTIVE COPY BUTTON */}
       <footer className="bg-slate-950 border-t border-slate-800 mt-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           
@@ -276,16 +287,26 @@ export default function App() {
           </div>
 
           <div className="flex items-center">
-            <a 
-              href="mailto:brintikmajumder@gmail.com" 
-              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-slate-300 hover:text-teal-400 bg-slate-900 border border-slate-800 hover:border-teal-900/50 rounded-xl transition-all shadow-sm"
-              title="Send an Email"
+            <button 
+              onClick={handleCopyEmail}
+              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-slate-300 hover:text-teal-400 bg-slate-900 border border-slate-800 hover:border-teal-900/50 rounded-xl transition-all shadow-sm cursor-pointer"
+              title="Copy Email Address to Clipboard"
             >
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-              </svg>
-              <span className="hidden sm:inline">Email Me</span>
-            </a>
+              {copied ? (
+                // Green checkmark icon when copied
+                <svg className="w-4 h-4 text-teal-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              ) : (
+                // Normal envelope icon
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              )}
+              <span className="hidden sm:inline">
+                {copied ? "Copied!" : "Contact Me"}
+              </span>
+            </button>
           </div>
 
         </div>
