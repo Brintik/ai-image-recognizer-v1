@@ -55,7 +55,7 @@ export default function App() {
     formData.append('file', image);
 
     try {
-        const response = await fetch('https://image-recognizer-backend-abc.onrender.com/api/predict', {
+        const response = await fetch('https://image-recognizer-master.onrender.com/api/predict', {
         method: 'POST',
         body: formData,
       });
