@@ -53,7 +53,7 @@ export default function App() {
 
     try {
       // NOTE: Ensure this URL points to your live Hugging Face or Render API!
-      const response = await fetch('https://brintikmajumder/image-recognizer-api.hf.space/api/predict', {
+      const response = await fetch('https://brintikmajumder-image-recognizer-api.hf.space/api/predict', {
         method: 'POST',
         body: formData,
       });
