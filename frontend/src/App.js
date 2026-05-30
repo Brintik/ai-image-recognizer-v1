@@ -8,7 +8,6 @@ const COLORS = [
   '#84cc16', '#0ea5e9', '#64748b', '#f472b6', '#c026d3'
 ];
 
-// Memory dictionary to permanently link a class name to a specific color
 const colorMemory = {};
 let nextColorIndex = 0;
 
@@ -52,7 +51,6 @@ export default function App() {
     formData.append('file', image);
 
     try {
-      // NOTE: Ensure this URL points to your live Hugging Face or Render API!
       const response = await fetch('https://brintikmajumder-image-recognizer-api.hf.space/api/predict', {
         method: 'POST',
         body: formData,
@@ -72,6 +70,8 @@ export default function App() {
       {/* 1. STICKY PREMIUM NAVBAR */}
       <header className="sticky top-0 z-50 backdrop-blur-md bg-slate-950/70 border-b border-slate-800/60 transition-all">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+          
+          {/* Logo & Brand */}
           <div className="flex items-center gap-3">
             <div className="p-2 bg-gradient-to-br from-teal-400 to-emerald-500 rounded-xl shadow-lg shadow-teal-500/10">
               <svg className="w-5 h-5 text-slate-950" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
@@ -88,17 +88,35 @@ export default function App() {
               </span>
             </div>
           </div>
-          <a 
-            href="https://github.com/Brintik/image-recognizer-master" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-slate-300 hover:text-white bg-slate-900 border border-slate-800 hover:border-slate-700 rounded-xl transition-all shadow-sm"
-          >
-            <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-              <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.008.069-.008 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
-            </svg>
-            <span>Repository</span>
-          </a>
+
+          {/* Action Buttons */}
+          <div className="flex items-center gap-3">
+            <a 
+              href="https://linkedin.com/in/brintikmajumder" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-slate-300 hover:text-blue-400 bg-slate-900 border border-slate-800 hover:border-blue-900/50 rounded-xl transition-all shadow-sm"
+            >
+              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+              </svg>
+              {/* This text hides on mobile so it doesn't break your header */}
+              <span className="hidden sm:inline">LinkedIn</span>
+            </a>
+
+            <a 
+              href="https://github.com/Brintik/image-recognizer-master" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-slate-300 hover:text-white bg-slate-900 border border-slate-800 hover:border-slate-700 rounded-xl transition-all shadow-sm"
+            >
+              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.008.069-.008 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+              </svg>
+              <span className="hidden sm:inline">Repository</span>
+            </a>
+          </div>
+
         </div>
       </header>
 
@@ -108,7 +126,6 @@ export default function App() {
         {/* Title & Upload Section */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           
-          {/* Left Column: Context & Upload */}
           <div className="lg:col-span-1 space-y-6">
             <div>
               <h2 className="text-3xl font-extrabold tracking-tight text-white">Detect Objects. <br/><span className="text-teal-400">Instantly.</span></h2>
@@ -145,16 +162,13 @@ export default function App() {
             </div>
           </div>
 
-          {/* Right Column: Visualization Dashboard */}
           <div className="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6 bg-slate-800/30 border border-slate-800 rounded-3xl p-6">
             
-            {/* Image Preview Window */}
             <div className="flex flex-col h-full">
               <h3 className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3">Live Telemetry</h3>
               <div className="relative w-full rounded-xl overflow-hidden bg-slate-900 border border-slate-700 min-h-[250px] flex items-center justify-center">
                 
                 {!preview ? (
-                  /* THE EMPTY STATE */
                   <div className="flex flex-col items-center justify-center p-8 text-center opacity-50">
                     <svg className="w-12 h-12 text-slate-600 mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
@@ -199,13 +213,11 @@ export default function App() {
               </div>
             </div>
 
-            {/* Detections List */}
             <div className="flex flex-col h-full">
               <h3 className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3">Detection Confidence</h3>
               <div className="bg-slate-900 border border-slate-700 rounded-xl p-4 flex-grow overflow-y-auto max-h-[400px]">
                 
                 {!results ? (
-                  /* THE EMPTY STATE FOR RESULTS */
                   <div className="h-full flex items-center justify-center text-center opacity-50 p-4">
                     <p className="text-sm font-medium text-slate-400">Run analysis to view object tracking data.</p>
                   </div>
@@ -232,7 +244,6 @@ export default function App() {
                             <span className="text-xs text-slate-400 font-mono">{confidencePercent}%</span>
                           </div>
                           
-                          {/* THE CONFIDENCE BAR */}
                           <div className="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden">
                             <div 
                               className="h-1.5 rounded-full transition-all duration-1000 ease-out"
@@ -251,9 +262,10 @@ export default function App() {
         </div>
       </main>
 
-      {/* 3. ENTERPRISE FOOTER */}
+      {/* 3. ENTERPRISE FOOTER WITH MAIL BUTTON */}
       <footer className="bg-slate-950 border-t border-slate-800 mt-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+          
           <div className="flex flex-col items-center sm:items-start gap-1">
             <p className="text-sm text-slate-400 font-medium">
               Designed & Engineered by <span className="text-white hover:text-teal-400 transition-colors cursor-pointer">Brintik Majumder</span>
@@ -262,19 +274,20 @@ export default function App() {
               Full-Stack Architecture • React + FastAPI + Docker
             </p>
           </div>
-          <div className="flex items-center gap-4">
+
+          <div className="flex items-center">
             <a 
-              href="https://linkedin.com/in/brintikmajumder" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="p-2 text-slate-500 hover:text-blue-400 hover:bg-slate-900 rounded-lg transition-all"
-              title="Connect on LinkedIn"
+              href="mailto:brintikmajumder@gmail.com" 
+              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-slate-300 hover:text-teal-400 bg-slate-900 border border-slate-800 hover:border-teal-900/50 rounded-xl transition-all shadow-sm"
+              title="Send an Email"
             >
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
               </svg>
+              <span className="hidden sm:inline">Email Me</span>
             </a>
           </div>
+
         </div>
       </footer>
 
